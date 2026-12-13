@@ -1,5 +1,5 @@
 
-name: CI/CD
+name: Module 11 CI/CD
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
           --health-retries=5
 
     env:
-      APP_NAME: Secure User Management API
+      APP_NAME: FastAPI Calculation Management API
       APP_ENV: testing
       DEBUG: "false"
       LOG_LEVEL: INFO
@@ -109,7 +109,7 @@ jobs:
           format: 'table'
           exit-code: '1'
           ignore-unfixed: true
-          severity: 'CRITICAL,HIGH' 
+          severity: 'CRITICAL,HIGH'
 
   deploy:
     needs: security
@@ -133,8 +133,8 @@ jobs:
         with:
           push: true
           tags: |
-            rajaramnpatil/python-orm:latest
-            rajaramnpatil/python-orm:${{ github.sha }}
+            rajaramnpatil/python-orm-calculation:latest
+            rajaramnpatil/python-orm-calculation:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=rajaramnpatil/python-orm:cache
-          cache-to: type=registry,ref=rajaramnpatil/python-orm:cache,mode=max           
+          cache-from: type=registry,ref=rajaramnpatil/python-orm-calculation:cache
+          cache-to: type=registry,ref=rajaramnpatil/python-orm-calculation:cache,mode=max
