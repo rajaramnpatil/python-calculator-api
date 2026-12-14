@@ -31,12 +31,13 @@ def test_calculation_columns():
     """Verify all required columns exist."""
 
     expected_columns = {
-        "id",
-        "a",
-        "b",
-        "type",
-        "result",
-        "created_at"
+    "id",
+    "user_id",
+    "a",
+    "b",
+    "type",
+    "result",
+    "created_at"
     }
 
     assert set(
@@ -52,7 +53,7 @@ def test_calculation_primary_key():
 
 @pytest.mark.parametrize(
     "column_name",
-    ["a", "b", "type", "result", "created_at"]
+    ["user_id", "a", "b", "type", "result", "created_at"]
 )
 def test_calculation_required_columns(column_name):
     """Verify required columns are not nullable."""
@@ -107,12 +108,14 @@ def test_calculation_creation(operation, a, b, result):
     """Verify calculation object creation."""
 
     calculation = Calculation(
-        a=a,
-        b=b,
-        type=operation,
-        result=result
+    user_id=1,
+    a=a,
+    b=b,
+    type=operation,
+    result=result
     )
 
+    assert calculation.user_id == 1
     assert calculation.a == a
     assert calculation.b == b
     assert calculation.type == operation
