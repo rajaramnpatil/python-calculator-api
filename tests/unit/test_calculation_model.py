@@ -6,8 +6,20 @@ import pytest
 from sqlalchemy import CheckConstraint
 
 from app.database import Base
-from app.models import Calculation
+from app.models import (
+    Calculation,
+    Add,
+    Subtract,
+    Multiply,
+    Divide
+)
 
+CALCULATION_MODELS = {
+    "add": Add,
+    "subtract": Subtract,
+    "multiply": Multiply,
+    "divide": Divide
+}
 
 def test_calculation_table_name():
     """Verify the calculation table name."""
@@ -107,11 +119,10 @@ def test_calculation_constraints():
 def test_calculation_creation(operation, a, b, result):
     """Verify calculation object creation."""
 
-    calculation = Calculation(
+    calculation = CALCULATION_MODELS[operation](
     user_id=1,
     a=a,
     b=b,
-    type=operation,
     result=result
     )
 

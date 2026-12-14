@@ -3,8 +3,13 @@
 
 from sqlalchemy import inspect
 
-from app.models import Calculation, User
-
+from app.models import (
+    Calculation,
+    User,
+    Add,
+    Subtract,
+    Multiply
+)
 
 def test_calculation_user_foreign_key():
     """Verify the foreign key references the users table."""
@@ -71,11 +76,10 @@ def test_assign_calculation_to_user():
         password_hash="test_hash"
     )
 
-    calculation = Calculation(
-        a=10,
-        b=5,
-        type="add",
-        result=15
+    calculation = Add(
+    a=10,
+    b=5,
+    result=15
     )
 
     calculation.user = user
@@ -93,18 +97,16 @@ def test_user_with_multiple_calculations():
         password_hash="test_hash"
     )
 
-    addition = Calculation(
-        a=10,
-        b=5,
-        type="add",
-        result=15
+    addition = Add(
+    a=10,
+    b=5,
+    result=15
     )
 
-    subtraction = Calculation(
-        a=10,
-        b=5,
-        type="subtract",
-        result=5
+    subtraction = Subtract(
+    a=10,
+    b=5,
+    result=5
     )
 
     user.calculations.extend([addition, subtraction])
@@ -123,11 +125,10 @@ def test_remove_calculation_relationship():
         password_hash="test_hash"
     )
 
-    calculation = Calculation(
-        a=10,
-        b=5,
-        type="multiply",
-        result=50
+    calculation = Multiply(
+    a=10,
+    b=5,
+    result=50
     )
 
     user.calculations.append(calculation)
