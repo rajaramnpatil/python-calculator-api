@@ -6,7 +6,7 @@ from datetime import datetime, timezone
 import pytest
 from pydantic import ValidationError
 
-from app.models import Calculation
+from app.models import Multiply
 from app.schemas import (
     BaseSchema,
     CalculationCreate,
@@ -279,12 +279,11 @@ def test_calculation_read_from_sqlalchemy_model():
 
     timestamp = datetime.now(timezone.utc)
 
-    calculation = Calculation(
+    calculation = Multiply(
         id=1,
         user_id=2,
         a=10,
         b=5,
-        type="multiply",
         result=50,
         created_at=timestamp
     )
@@ -298,7 +297,6 @@ def test_calculation_read_from_sqlalchemy_model():
     assert response.type == calculation.type
     assert response.result == calculation.result
     assert response.created_at == calculation.created_at
-
 
 def test_calculation_read_serialization():
     """Verify the response exposes only expected fields."""

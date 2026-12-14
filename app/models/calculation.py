@@ -60,6 +60,11 @@ class Calculation(Base):
         nullable=False
     )
 
+    __mapper_args__ = {
+    "polymorphic_on": type,
+    "polymorphic_abstract": True
+    }
+
     result: Mapped[float] = mapped_column(
         Float,
         nullable=False
@@ -73,4 +78,36 @@ class Calculation(Base):
 
     user: Mapped["User"] = relationship(
     back_populates="calculations"
-)
+    )
+
+
+class Add(Calculation):
+    """Represents an addition calculation."""
+
+    __mapper_args__ = {
+        "polymorphic_identity": "add"
+    }
+
+
+class Subtract(Calculation):
+    """Represents a subtraction calculation."""
+
+    __mapper_args__ = {
+        "polymorphic_identity": "subtract"
+    }
+
+
+class Multiply(Calculation):
+    """Represents a multiplication calculation."""
+
+    __mapper_args__ = {
+        "polymorphic_identity": "multiply"
+    }
+
+
+class Divide(Calculation):
+    """Represents a division calculation."""
+
+    __mapper_args__ = {
+        "polymorphic_identity": "divide"
+    }
