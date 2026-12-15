@@ -102,29 +102,6 @@ def test_postgres_user_creation(postgres_session, user_data):
     assert "password_hash" not in response_data
 
 
-@pytest.fixture
-def postgres_user_data(user_data):
-    """Generate unique registration data."""
-
-    unique_id = uuid4().hex
-
-    return UserCreate(
-        username=f"test_{unique_id}",
-        email=f"test_{unique_id}@example.com",
-        password=user_data["password"],
-    )
-
-
-@pytest.fixture
-def postgres_user(postgres_session, postgres_user_data):
-    """Create a user in the isolated transaction."""
-
-    return create_user(
-        postgres_session,
-        postgres_user_data,
-    )
-
-
 def test_postgres_duplicate_username(
     postgres_session,
     postgres_user,
