@@ -1,5 +1,11 @@
 """Shared pytest fixtures for the application."""
 
+
+from uuid import uuid4
+
+from app.auth.dependencies import create_user
+from app.schemas.user import UserCreate
+
 import pytest
 from faker import Faker
 
@@ -84,3 +90,26 @@ def postgres_session(postgres_engine):
 
             if transaction.is_active:
                 transaction.rollback()    
+
+
+@pytest.fixture
+def postgres_user_data(user_data):
+    """Generate unique registration data."""
+
+    unique_id = uuid4().hex
+
+    return UserCreate(
+        username=f"test_{unique_id}",
+        email=f"test_{unique_id}@example.com",
+        password=user_data["password"],
+    )
+
+
+@pytest.fixture
+def postgres_user(postgres_session, postgres_user_data):
+    """Create a user in the isolated transaction."""
+
+    return create_user(
+        postgres_session,
+        postgres_user_data,
+    )
