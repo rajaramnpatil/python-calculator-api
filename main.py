@@ -11,31 +11,24 @@ from fastapi import (
     Request,
     status
 )
-
 from fastapi.exceptions import RequestValidationError
 from fastapi.responses import JSONResponse
 
 from sqlalchemy import text
-from sqlalchemy.exc import IntegrityError, SQLAlchemyError
+from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 
 from starlette.concurrency import run_in_threadpool
 
-from app.auth import (
-    DuplicateEmailError,
-    DuplicateUsernameError,
-    authenticate_user,
-    create_user,
-    get_db
-)
-
+from app.auth import get_db
 from app.config import get_settings
 from app.database import get_engine
 from app.database_init import initialize_database
-from app.schemas import UserCreate, UserLogin, UserRead
+from app.routes import user_router
 
 
 logger = logging.getLogger(__name__)
+
 
 @asynccontextmanager
 async def lifespan(application: FastAPI):
@@ -139,93 +132,8 @@ def readiness_check(db: DatabaseSession):
             detail="Database unavailable"
         ) from None
 
-    return {"status": "ready"}            
+    return {"status": "ready"}
 
 
-@app.post(
-    "/users",
-    response_model=UserRead,
-    status_code=status.HTTP_201_CREATED
-)
-def register_user(
-    user_data: UserCreate,
-    db: DatabaseSession
-):
-    """Register a new user securely."""
-
-    try:
-        user = create_user(db, user_data)
-
-    except (
-        DuplicateUsernameError,
-        DuplicateEmailError
-    ) as exc:
-        raise HTTPException(
-            status_code=status.HTTP_409_CONFLICT,
-            detail=str(exc)
-        ) from None
-
-    except IntegrityError as exc:
-
-        if getattr(exc.orig, "pgcode", None) == "23505":
-            raise HTTPException(
-                status_code=status.HTTP_409_CONFLICT,
-                detail="Username or email already exists"
-            ) from None
-
-        logger.error("User registration integrity error")
-
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Unable to register user"
-        ) from None
-
-    except SQLAlchemyError:
-        logger.error("User registration database error")
-
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Unable to register user"
-        ) from None
-
-    logger.info("User registration successful")
-
-    return user
-
-
-@app.post(
-    "/auth/verify",
-    response_model=UserRead
-)
-def verify_credentials(
-    credentials: UserLogin,
-    db: DatabaseSession
-):
-    """Verify user credentials securely."""
-
-    try:
-        user = authenticate_user(
-            db,
-            credentials.username,
-            credentials.password.get_secret_value()
-        )
-
-    except SQLAlchemyError:
-        logger.error("Credential verification database error")
-
-        raise HTTPException(
-            status_code=status.HTTP_500_INTERNAL_SERVER_ERROR,
-            detail="Unable to verify credentials"
-        ) from None
-
-    if user is None:
-        logger.warning("Credential verification failed")
-
-        raise HTTPException(
-            status_code=status.HTTP_401_UNAUTHORIZED,
-            detail="Invalid username or password"
-        )
-
-    logger.info("Credential verification successful")
-
-    return user        
+# Register application routers
+app.include_router(user_router)

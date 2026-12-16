@@ -850,7 +850,7 @@ def test_api_registration_success(
     """Verify successful and secure user registration."""
 
     with patch(
-        "main.create_user",
+        "app.routes.users.create_user",
         return_value=registered_user
     ) as mock_create:
 
@@ -910,7 +910,7 @@ def test_api_registration_duplicate(
     """Verify duplicate registration handling."""
 
     with patch(
-        "main.create_user",
+        "app.routes.users.create_user",
         side_effect=exception_class(message)
     ):
         response = user_api_client.post(
@@ -965,7 +965,7 @@ def test_api_registration_integrity_error(
     )
 
     with patch(
-        "main.create_user",
+        "app.routes.users.create_user",
         side_effect=error
     ):
         response = user_api_client.post(
@@ -987,7 +987,7 @@ def test_api_registration_database_error(
     """Verify database errors do not expose internal details."""
 
     with patch(
-        "main.create_user",
+        "app.routes.users.create_user",
         side_effect=SQLAlchemyError(
             "Sensitive internal database details"
         )
@@ -1032,7 +1032,7 @@ def test_api_registration_invalid_data(
         field: value
     }
 
-    with patch("main.create_user") as mock_create:
+    with patch("app.routes.users.create_user") as mock_create:
 
         response = user_api_client.post(
             "/users",
@@ -1112,7 +1112,7 @@ def test_api_authentication_success(
     """Verify successful credential verification."""
 
     with patch(
-        "main.authenticate_user",
+        "app.routes.users.authenticate_user",
         return_value=registered_user
     ) as mock_authenticate:
 
@@ -1148,7 +1148,7 @@ def test_api_authentication_invalid_credentials(
     """Verify invalid credentials are rejected."""
 
     with patch(
-        "main.authenticate_user",
+        "app.routes.users.authenticate_user",
         return_value=None
     ):
         response = user_api_client.post(
@@ -1172,7 +1172,7 @@ def test_api_authentication_database_error(
     """Verify authentication database error handling."""
 
     with patch(
-        "main.authenticate_user",
+        "app.routes.users.authenticate_user",
         side_effect=SQLAlchemyError(
             "Sensitive database details"
         )
@@ -1227,7 +1227,7 @@ def test_api_authentication_invalid_request(
 ):
     """Verify credential request validation."""
 
-    with patch("main.authenticate_user") as mock_auth:
+    with patch("app.routes.users.authenticate_user") as mock_auth:
 
         response = user_api_client.post(
             "/auth/verify",
