@@ -1,5 +1,5 @@
 
-name: Module 11 CI/CD
+name: Module 12 CI/CD
 
 on:
   push:
@@ -32,7 +32,7 @@ jobs:
           --health-retries=5
 
     env:
-      APP_NAME: FastAPI Calculation Management API
+      APP_NAME: FastAPI User and Calculation REST API
       APP_ENV: testing
       DEBUG: "false"
       LOG_LEVEL: INFO
@@ -133,8 +133,8 @@ jobs:
         with:
           push: true
           tags: |
-            rajaramnpatil/python-orm-calculation:latest
-            rajaramnpatil/python-orm-calculation:${{ github.sha }}
+            rajaramnpatil/python-orm-calculation-api:latest
+            rajaramnpatil/python-orm-calculation-api:${{ github.sha }}
           platforms: linux/amd64,linux/arm64
-          cache-from: type=registry,ref=rajaramnpatil/python-orm-calculation:cache
-          cache-to: type=registry,ref=rajaramnpatil/python-orm-calculation:cache,mode=max
+          cache-from: type=registry,ref=rajaramnpatil/python-orm-calculation-api:cache
+          cache-to: type=registry,ref=rajaramnpatil/python-orm-calculation-api:cache,mode=max
