@@ -32,6 +32,11 @@ DatabaseSession = Annotated[
     response_model=UserRead,
     status_code=status.HTTP_201_CREATED
 )
+@router.post(
+    "/users/register",
+    response_model=UserRead,
+    status_code=status.HTTP_201_CREATED,
+)
 def register_user(
     user_data: UserCreate,
     db: DatabaseSession
