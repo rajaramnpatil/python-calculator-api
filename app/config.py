@@ -61,6 +61,17 @@ class Settings(BaseSettings):
         min_length=1
     )
 
+    jwt_secret_key: SecretStr | None = Field(
+        default=None,
+        min_length=32
+    )
+
+    jwt_expiration_minutes: int = Field(
+        default=30,
+        ge=1,
+        le=1440
+    )
+
     @property
     def database_url(self) -> URL:
         """Construct the SQLAlchemy PostgreSQL connection URL."""
