@@ -756,6 +756,16 @@ def user_api_client(business_db_session):
         app.dependency_overrides.pop(get_db, None)                              
 
 
+@pytest.fixture(
+    params=["/users", "/users/register"],
+    ids=["legacy-registration", "new-registration"],
+)
+def registration_endpoint(request):
+    """Provide both supported user registration endpoints."""
+
+    return request.param
+
+
 def test_api_root(user_api_client):
     """Verify application information."""
 
@@ -795,14 +805,23 @@ def test_api_openapi_paths(user_api_client):
 
     response = user_api_client.get("/openapi.json")
 
+    assert response.status_code == 200
+
     paths = response.json()["paths"]
 
     assert "/" in paths
     assert "/health" in paths
     assert "/ready" in paths
     assert "/users" in paths
+    assert "/users/register" in paths
     assert "/auth/verify" in paths
 
+    registration = paths["/users/register"]["post"]
+
+    assert "requestBody" in registration
+    assert "201" in registration["responses"]
+    assert "422" in registration["responses"]
+    
 
 def test_api_readiness_success(
     user_api_client,
@@ -845,7 +864,8 @@ def test_api_registration_success(
     user_api_client,
     user_data,
     registered_user,
-    business_db_session
+    business_db_session,
+    registration_endpoint,
 ):
     """Verify successful and secure user registration."""
 
@@ -855,7 +875,7 @@ def test_api_registration_success(
     ) as mock_create:
 
         response = user_api_client.post(
-            "/users",
+            registration_endpoint,
             json=user_data
         )
 
@@ -905,7 +925,8 @@ def test_api_registration_duplicate(
     user_api_client,
     user_data,
     exception_class,
-    message
+    message,
+    registration_endpoint,
 ):
     """Verify duplicate registration handling."""
 
@@ -914,7 +935,7 @@ def test_api_registration_duplicate(
         side_effect=exception_class(message)
     ):
         response = user_api_client.post(
-            "/users",
+            registration_endpoint,
             json=user_data
         )
 
@@ -950,7 +971,8 @@ def test_api_registration_integrity_error(
     user_data,
     error_code,
     expected_status,
-    expected_message
+    expected_message,
+    registration_endpoint,
 ):
     """Verify PostgreSQL constraint error handling."""
 
@@ -969,7 +991,7 @@ def test_api_registration_integrity_error(
         side_effect=error
     ):
         response = user_api_client.post(
-            "/users",
+            registration_endpoint,
             json=user_data
         )
 
@@ -982,7 +1004,8 @@ def test_api_registration_integrity_error(
 
 def test_api_registration_database_error(
     user_api_client,
-    user_data
+    user_data,
+    registration_endpoint
 ):
     """Verify database errors do not expose internal details."""
 
@@ -993,7 +1016,7 @@ def test_api_registration_database_error(
         )
     ):
         response = user_api_client.post(
-            "/users",
+            registration_endpoint,
             json=user_data
         )
 
@@ -1023,7 +1046,8 @@ def test_api_registration_invalid_data(
     user_api_client,
     user_data,
     field,
-    value
+    value,
+    registration_endpoint,
 ):
     """Verify invalid registration data is rejected."""
 
@@ -1035,8 +1059,8 @@ def test_api_registration_invalid_data(
     with patch("app.routes.users.create_user") as mock_create:
 
         response = user_api_client.post(
-            "/users",
-            json=payload
+            registration_endpoint,
+            json=payload,
         )
 
     assert response.status_code == 422
@@ -1053,7 +1077,8 @@ def test_api_registration_invalid_data(
 def test_api_registration_missing_field(
     user_api_client,
     user_data,
-    field
+    field,
+    registration_endpoint
 ):
     """Verify required registration fields."""
 
@@ -1062,7 +1087,7 @@ def test_api_registration_missing_field(
     del payload[field]
 
     response = user_api_client.post(
-        "/users",
+        registration_endpoint,
         json=payload
     )
 
@@ -1071,7 +1096,8 @@ def test_api_registration_missing_field(
 
 def test_api_validation_does_not_expose_password(
     user_api_client,
-    user_data
+    user_data,
+    registration_endpoint
 ):
     """Verify rejected passwords are not returned."""
 
@@ -1083,7 +1109,7 @@ def test_api_validation_does_not_expose_password(
     }
 
     response = user_api_client.post(
-        "/users",
+        registration_endpoint,
         json=payload
     )
 
@@ -1282,6 +1308,49 @@ def test_api_application_startup_failure():
                 pass
 
         mock_engine.return_value.dispose.assert_called_once()
+
+
+@pytest.mark.parametrize(
+    "field, value",
+    [
+        ("id", 999),
+        ("password_hash", "unauthorized_hash"),
+        ("created_at", "2026-01-01T00:00:00Z"),
+        ("is_admin", True),
+    ],
+)
+def test_api_registration_unexpected_field(
+    user_api_client,
+    user_data,
+    registration_endpoint,
+    field,
+    value,
+):
+    """Verify unexpected registration fields are rejected."""
+
+    payload = {
+        **user_data,
+        field: value,
+    }
+
+    with patch(
+        "app.routes.users.create_user"
+    ) as mock_create:
+
+        response = user_api_client.post(
+            registration_endpoint,
+            json=payload,
+        )
+
+    assert response.status_code == 422
+
+    assert any(
+        error["type"] == "extra_forbidden"
+        and error["loc"] == ["body", field]
+        for error in response.json()["detail"]
+    )
+
+    mock_create.assert_not_called()        
 
         
                     

@@ -322,13 +322,20 @@ def postgres_api_payload(postgres_user_data):
     }
 
 
+@pytest.mark.parametrize(
+    "endpoint",
+    ["/users", "/users/register"],
+)
 def test_postgres_api_registration(
     postgres_api_client,
     postgres_api_payload,
     postgres_session,
+    endpoint,
 ):
+    """Verify secure registration through both endpoints."""
+
     response = postgres_api_client.post(
-        "/users",
+        endpoint,
         json=postgres_api_payload,
     )
 
@@ -343,22 +350,40 @@ def test_postgres_api_registration(
     assert "password" not in data
     assert "password_hash" not in data
 
+    # Force retrieval from the actual database.
+    postgres_session.expunge_all()
+
     stored_user = postgres_session.get(User, data["id"])
 
     assert stored_user is not None
+    assert stored_user.username == postgres_api_payload["username"]
+    assert stored_user.email == postgres_api_payload["email"]
+
+    assert stored_user.password_hash != postgres_api_payload["password"]
+    assert stored_user.password_hash.startswith("$2b$12$")
 
     assert verify_password(
         postgres_api_payload["password"],
         stored_user.password_hash,
     )
 
+    assert postgres_api_payload["password"] not in response.text
+    assert stored_user.password_hash not in response.text
 
+
+@pytest.mark.parametrize(
+    "endpoint",
+    ["/users", "/users/register"],
+)
 def test_postgres_api_duplicate_username(
     postgres_api_client,
     postgres_api_payload,
+    endpoint,
 ):
+    """Verify duplicate usernames are rejected."""
+
     response = postgres_api_client.post(
-        "/users",
+        endpoint,
         json=postgres_api_payload,
     )
 
@@ -370,19 +395,29 @@ def test_postgres_api_duplicate_username(
     }
 
     response = postgres_api_client.post(
-        "/users",
+        endpoint,
         json=duplicate,
     )
 
     assert response.status_code == 409
+    assert response.json() == {
+        "detail": "Username already exists"
+    }
 
 
+@pytest.mark.parametrize(
+    "endpoint",
+    ["/users", "/users/register"],
+)
 def test_postgres_api_duplicate_email(
     postgres_api_client,
     postgres_api_payload,
+    endpoint,
 ):
+    """Verify duplicate emails are rejected."""
+
     response = postgres_api_client.post(
-        "/users",
+        endpoint,
         json=postgres_api_payload,
     )
 
@@ -394,25 +429,35 @@ def test_postgres_api_duplicate_email(
     }
 
     response = postgres_api_client.post(
-        "/users",
+        endpoint,
         json=duplicate,
     )
 
     assert response.status_code == 409
+    assert response.json() == {
+        "detail": "Email already exists"
+    }
 
 
+@pytest.mark.parametrize(
+    "endpoint",
+    ["/users", "/users/register"],
+)
 def test_postgres_api_invalid_email(
     postgres_api_client,
     postgres_api_payload,
     postgres_session,
+    endpoint,
 ):
+    """Verify invalid registration data is not persisted."""
+
     payload = {
         **postgres_api_payload,
         "email": "invalid-email",
     }
 
     response = postgres_api_client.post(
-        "/users",
+        endpoint,
         json=payload,
     )
 
@@ -482,5 +527,49 @@ def test_postgres_api_readiness(postgres_api_client):
 
     assert response.status_code == 200
     assert response.json() == {"status": "ready"}
+
+
+@pytest.mark.parametrize(
+    "first_endpoint, second_endpoint",
+    [
+        ("/users", "/users/register"),
+        ("/users/register", "/users"),
+    ],
+)
+def test_postgres_api_registration_cross_endpoint_duplicate(
+    postgres_api_client,
+    postgres_api_payload,
+    postgres_session,
+    first_endpoint,
+    second_endpoint,
+):
+    """Verify both registration endpoints share the same users."""
+
+    first_response = postgres_api_client.post(
+        first_endpoint,
+        json=postgres_api_payload,
+    )
+
+    assert first_response.status_code == 201
+
+    second_response = postgres_api_client.post(
+        second_endpoint,
+        json=postgres_api_payload,
+    )
+
+    assert second_response.status_code == 409
+
+    assert second_response.json() == {
+        "detail": "Username already exists"
+    }
+
+    stored_users = postgres_session.execute(
+        select(User).where(
+            User.username == postgres_api_payload["username"]
+        )
+    ).scalars().all()
+
+    assert len(stored_users) == 1
+    assert stored_users[0].id == first_response.json()["id"]    
 
                                     
