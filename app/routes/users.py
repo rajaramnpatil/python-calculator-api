@@ -3,7 +3,7 @@
 import logging
 from typing import Annotated
 
-from fastapi import APIRouter, Depends, HTTPException, status
+from fastapi import APIRouter, Depends, HTTPException, Response, status
 from sqlalchemy.exc import IntegrityError, SQLAlchemyError
 from sqlalchemy.orm import Session
 
@@ -14,7 +14,12 @@ from app.auth import (
     create_user,
     get_db
 )
-from app.schemas import UserCreate, UserLogin, UserRead
+from app.auth.tokens import (
+    CurrentUser,
+    TokenConfigurationError,
+    create_access_token,
+)
+from app.schemas import TokenRead, UserCreate, UserLogin, UserRead
 
 
 logger = logging.getLogger(__name__)
@@ -119,3 +124,43 @@ def verify_credentials(
     logger.info("Credential verification successful")
 
     return user
+
+@router.post(
+    "/users/login",
+    response_model=TokenRead,
+    status_code=status.HTTP_200_OK
+)
+def login_user(
+    credentials: UserLogin,
+    db: DatabaseSession,
+    response: Response
+) -> TokenRead:
+    """Verify credentials and issue an expiring access token."""
+
+    user = verify_credentials(credentials, db)
+
+    try:
+        token = create_access_token(user.id)
+
+    except TokenConfigurationError:
+        logger.error("Authentication token configuration unavailable")
+
+        raise HTTPException(
+            status_code=status.HTTP_503_SERVICE_UNAVAILABLE,
+            detail="Authentication unavailable"
+        ) from None
+
+    response.headers["Cache-Control"] = "no-store"
+    response.headers["Pragma"] = "no-cache"
+
+    return TokenRead(
+        access_token=token,
+        user=UserRead.model_validate(user)
+    )
+
+
+@router.get("/users/me", response_model=UserRead)
+def read_current_user(current_user: CurrentUser):
+    """Return the profile of the authenticated user."""
+
+    return current_user

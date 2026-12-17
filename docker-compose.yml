@@ -17,6 +17,9 @@ services:
       DEBUG: "${DEBUG:-false}"
       LOG_LEVEL: "${LOG_LEVEL:-INFO}"
 
+      JWT_SECRET_KEY: "${JWT_SECRET_KEY:?Set JWT_SECRET_KEY in .env}"
+      JWT_EXPIRATION_MINUTES: "${JWT_EXPIRATION_MINUTES:-30}"
+
       DB_HOST: db
       DB_PORT: "5432"
       DB_NAME: "${DB_NAME:-FastAPI_db}"

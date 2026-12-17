@@ -113,3 +113,20 @@ def postgres_user(postgres_session, postgres_user_data):
         postgres_session,
         postgres_user_data,
     )
+
+@pytest.fixture
+def jwt_settings(monkeypatch):
+    """Use an isolated, test-only signing key for authentication tests."""
+
+    from types import SimpleNamespace
+
+    from pydantic import SecretStr
+
+    settings = SimpleNamespace(
+        jwt_secret_key=SecretStr("test-only-signing-key-" + "a" * 64),
+        jwt_expiration_minutes=30,
+    )
+
+    monkeypatch.setattr("app.auth.tokens.get_settings", lambda: settings)
+
+    return settings
