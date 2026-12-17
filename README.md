@@ -1,218 +1,85 @@
-# FastAPI Calculation Management API — SQLAlchemy, Polymorphism and PostgreSQL
+# FastAPI User and Calculation REST API
 
-## 1. Project Overview
+## FastAPI User & Calculation Routes + Integration Testing
 
-This project was developed as part of the Module 11 assignment for the MS in Computer Science program at NJIT.
+This project extends the Module 11 Python calculator application by implementing a secure REST API using FastAPI, SQLAlchemy, Pydantic, and PostgreSQL.
 
-The objective of this assignment is to implement a Calculation model using SQLAlchemy, validate calculation data using Pydantic schemas and implement the Factory Design Pattern to support different calculation operations.
+The application supports user registration, login, JWT authentication, and complete calculation BREAD (Browse, Read, Edit, Add, Delete) operations. It also includes comprehensive automated testing, Docker containerization, security scanning, and continuous integration and deployment using GitHub Actions.
 
-This project extends the secure user management application developed in Module 10 by introducing calculation management, polymorphic relationships, database constraints, calculation business logic and comprehensive automated testing.
+## Project Links
 
-The project also demonstrates Docker containerization, vulnerability scanning and automated CI/CD deployment using GitHub Actions and Docker Hub.
+- GitHub Repository: https://github.com/rajaramnpatil/python-calculator-api
+- Docker Hub Repository: https://hub.docker.com/r/rajaramnpatil/python-orm-calculation-api
+- Successful CI/CD Workflow: https://github.com/rajaramnpatil/python-calculator-api/actions/runs/49964229417
 
-## 2. Repository Links
+## Features
 
-- GitHub: https://github.com/rajaramnpatil/python-calculator-polymorphic
-- Docker Hub: https://hub.docker.com/r/rajaramnpatil/python-orm-calculation
-- Successful CI/CD execution: https://github.com/rajaramnpatil/python-calculator-polymorphic/actions/runs/49456691867
+### User Management
 
-## 3. Project Achievements
-
-| Metric | Result |
-|---|---|
-| Total automated tests | 524 |
-| New tests added in Module 11 | 208 |
-| Real PostgreSQL integration tests | 49 |
-| Failed tests | 0 |
-| Statement coverage | 100% |
-| Branch coverage | 100% |
-| Module 11 implementation features | 7 |
-| GitHub Actions jobs | All successful |
-| Docker Hub deployment | Successful |
-| Published Docker image verification | Successful |
-| Supported Docker architectures | AMD64 and ARM64 |
-
-## 4. Project Features
+- Secure user registration.
+- User login with bcrypt password verification.
+- JWT-based authentication.
+- Authenticated user profile retrieval.
+- Duplicate username and email validation.
+- Secure password storage.
+- Pydantic request and response validation.
 
 ### Calculation Management
 
-- SQLAlchemy ORM-based Calculation model.
-- Support for addition, subtraction, multiplication and division.
-- Automatic calculation result computation.
-- Calculation result storage in PostgreSQL.
-- Automatic calculation creation timestamps.
-- User ownership through a foreign key.
-- Bidirectional User and Calculation relationships.
-- SQLAlchemy polymorphic inheritance.
-- Single Table Inheritance.
-- Factory Design Pattern.
-- Dedicated calculation business logic.
-- Transaction management and rollback.
+- Browse all calculations belonging to the authenticated user.
+- Read an individual calculation.
+- Edit an existing calculation.
+- Add a new calculation.
+- Delete an existing calculation.
+- Support for addition, subtraction, multiplication, and division.
+- SQLAlchemy polymorphic models using single-table inheritance.
+- Factory design pattern for calculation creation.
+- Automatic result calculation and recalculation.
+- User ownership authorization.
+- Database transaction management and rollback.
 
-### Calculation Validation
+### Application Quality and Deployment
 
-- Pydantic CalculationCreate and CalculationRead schemas.
-- Numeric operand validation.
-- Calculation type validation and normalization.
-- Support for the `sub` operation alias.
-- Division-by-zero prevention.
-- Rejection of boolean and invalid numeric inputs.
-- Rejection of infinite and NaN values.
-- Detection of non-finite calculation results.
-- Protection against unexpected input fields.
-- Database-level check constraints.
-- Output serialization without sensitive user information.
+- Comprehensive unit and integration testing.
+- Real PostgreSQL integration tests.
+- 100% statement and branch coverage.
+- Interactive Swagger UI documentation.
+- Docker containerization.
+- Automated vulnerability scanning using Trivy.
+- GitHub Actions CI/CD pipeline.
+- Multi-architecture Docker Hub deployment.
 
-### User Management and Security
-
-The following functionality from Module 10 is retained:
-
-- SQLAlchemy ORM-based User model.
-- Unique username and email constraints.
-- Automatic user creation timestamps.
-- User registration and credential verification.
-- Secure password hashing using bcrypt.
-- bcrypt cost factor of 12.
-- Password length and UTF-8 byte-length validation.
-- Email format validation.
-- Username validation and normalization.
-- Duplicate username and email handling.
-- Protection against exposing passwords and password hashes in API responses.
-
-### Database Management
-
-- PostgreSQL relational database.
-- SQLAlchemy database engine and session management.
-- Database connection pooling.
-- Database connection health checks.
-- Automatic database table initialization.
-- Database connection retry mechanism using Tenacity.
-- Transaction management and rollback.
-- Persistent PostgreSQL storage using Docker volumes.
-- Environment-based database configuration.
-- Protection of sensitive database parameters in SQLAlchemy logs.
-
-### Automated Testing
-
-- Unit testing using pytest.
-- Integration testing using real PostgreSQL.
-- Calculation model and relationship testing.
-- Polymorphic model testing.
-- Factory pattern testing.
-- Pydantic schema validation testing.
-- Calculation business logic testing.
-- Database constraint testing.
-- Transaction rollback and recovery testing.
-- Test data generation using Faker.
-- Reusable PostgreSQL test fixtures.
-- Automated statement and branch coverage enforcement.
-- HTML and XML coverage reports.
-
-### Containerization and CI/CD
-
-- Dockerized FastAPI application.
-- Docker Compose configuration.
-- Non-root application container.
-- Container health checks.
-- Automated GitHub Actions testing.
-- Trivy vulnerability scanning.
-- Automated Docker Hub publishing.
-- AMD64 and ARM64 image builds.
-- Docker registry build caching.
-- Image tagging using latest and Git commit SHA.
-
-## 5. Technology Stack
+## Technology Stack
 
 | Technology | Purpose |
 |---|---|
 | Python 3.14 | Application development |
 | FastAPI | REST API framework |
 | Uvicorn | ASGI application server |
-| SQLAlchemy | Object-Relational Mapping |
 | PostgreSQL 17 | Relational database |
-| psycopg2 | PostgreSQL connectivity |
+| SQLAlchemy | Object-relational mapping |
 | Pydantic | Data validation and serialization |
-| Pydantic Settings | Application configuration |
 | bcrypt | Password hashing and verification |
-| Tenacity | Database connection retry mechanism |
+| PyJWT | JWT authentication |
 | pytest | Automated testing |
 | pytest-cov | Code coverage |
-| Faker | Test data generation |
-| httpx2 | HTTP client support for application testing |
 | Docker | Application containerization |
-| Docker Compose | Multi-container management |
-| Git | Source code version control |
-| GitHub Actions | CI/CD automation |
-| Trivy | Container vulnerability scanning |
-| Docker Buildx | Multi-architecture image builds |
-| Docker Hub | Container image registry |
+| Docker Compose | Container orchestration |
+| GitHub Actions | Continuous integration and deployment |
+| Trivy | Docker image vulnerability scanning |
 
-## 6. Application Architecture
-
-The application follows a modular architecture that separates data validation, business logic, calculation operations, object creation and database persistence.
-
-### Calculation Management Architecture
-
-```mermaid
-flowchart TD
-    A[CalculationCreate Schema] --> B[Calculation Service]
-    B --> C[Validate User]
-    C --> D[CalculationFactory]
-    D --> E[Calculator Operations]
-    D --> F[Add]
-    D --> G[Subtract]
-    D --> H[Multiply]
-    D --> I[Divide]
-    F --> J[SQLAlchemy Calculation Model]
-    G --> J
-    H --> J
-    I --> J
-    J --> K[PostgreSQL Database]
-    K --> L[CalculationRead Schema]
-```
-
-The Calculation Service validates the user, delegates calculation creation to the factory and manages database transactions.
-
-The factory uses the existing calculator operations to compute the result and creates the appropriate polymorphic SQLAlchemy model.
-
-The CalculationRead schema converts stored calculation objects into validated response data.
-
-Calculation management is currently implemented at the model, schema and service layers. Calculation API endpoints will be introduced in Module 12.
-
-### User Management Architecture
+## Project Structure
 
 ```text
-Client / Swagger UI
-         |
-         v
-     FastAPI API
-         |
-         v
-    Pydantic Schemas
-         |
-         v
-   User Business Logic
-         |
-         +---- bcrypt Password Security
-         |
-         v
-     SQLAlchemy ORM
-         |
-         v
-      PostgreSQL
-```
-
-## 7. Project Structure
-
-```text
-python-calculator-polymorphic/
+python-calculator-api/
 ├── .github/
 │   └── workflows/
 │       └── test.yml
 ├── app/
 │   ├── auth/
 │   │   ├── __init__.py
-│   │   └── dependencies.py
+│   │   ├── dependencies.py
+│   │   └── tokens.py
 │   ├── factories/
 │   │   ├── __init__.py
 │   │   └── calculation.py
@@ -222,10 +89,15 @@ python-calculator-polymorphic/
 │   │   └── user.py
 │   ├── operations/
 │   │   └── __init__.py
+│   ├── routes/
+│   │   ├── __init__.py
+│   │   ├── calculations.py
+│   │   └── users.py
 │   ├── schemas/
 │   │   ├── __init__.py
 │   │   ├── base.py
 │   │   ├── calculation.py
+│   │   ├── token.py
 │   │   └── user.py
 │   ├── services/
 │   │   ├── __init__.py
@@ -236,24 +108,7 @@ python-calculator-polymorphic/
 │   └── database_init.py
 ├── tests/
 │   ├── integration/
-│   │   ├── __init__.py
-│   │   ├── test_calculation_postgres.py
-│   │   ├── test_database.py
-│   │   ├── test_dependencies.py
-│   │   ├── test_postgres.py
-│   │   ├── test_schema_base.py
-│   │   ├── test_user.py
-│   │   └── test_user_auth.py
 │   ├── unit/
-│   │   ├── __init__.py
-│   │   ├── test_calculator.py
-│   │   ├── test_calculation_model.py
-│   │   ├── test_calculation_relationship.py
-│   │   ├── test_calculation_schemas.py
-│   │   ├── test_calculation_polymorphism.py
-│   │   ├── test_calculation_factory.py
-│   │   └── test_calculation_service.py
-│   ├── __init__.py
 │   └── conftest.py
 ├── .dockerignore
 ├── .env.sample
@@ -267,60 +122,53 @@ python-calculator-polymorphic/
 └── requirements.txt
 ```
 
-## 8. SQLAlchemy Models
+## Application Architecture
 
-### User Model
+The application follows a modular architecture that separates API routes,
+authentication, business logic, database models, and validation.
 
-The User model represents the users table in PostgreSQL.
+```mermaid
+flowchart TD
+    A[Client / Swagger UI] --> B[FastAPI Routes]
+    B --> C[Pydantic Validation]
+    B --> D[JWT Authentication]
+    C --> E[Business Logic Services]
+    D --> E
+    E --> F[Calculation Factory]
+    E --> G[SQLAlchemy ORM]
+    F --> G
+    G --> H[(PostgreSQL Database)]
+```
 
-| Column | Data Type | Constraints |
-|---|---|---|
-| id | Integer | Primary key |
-| username | String(50) | Unique, not null |
-| email | String(255) | Unique, not null |
-| password_hash | String(255) | Not null |
-| created_at | DateTime | Not null, automatically generated |
+This separation makes the application easier to maintain, test, and extend.
 
-Passwords are never stored as plain text.
+## Database Design
 
-### Calculation Model
+The application uses SQLAlchemy ORM to manage two related database tables.
 
-The Calculation model represents the calculations table in PostgreSQL.
+### Users Table
 
-| Column | Data Type | Constraints |
-|---|---|---|
-| id | Integer | Primary key |
-| user_id | Integer | Foreign key, indexed, not null |
-| a | Float | Not null |
-| b | Float | Not null |
-| type | String(20) | Not null |
-| result | Float | Not null |
-| created_at | DateTime | Not null, automatically generated |
-
-The calculation result is computed when the calculation is created and stored in the database. This avoids repeating the same calculation when retrieving historical records.
-
-### Database Constraints
-
-The Calculation model includes the following database constraints:
-
-| Constraint | Purpose |
+| Column | Description |
 |---|---|
-| calculations_pkey | Ensures a unique calculation ID |
-| calculations_user_id_fkey | Ensures the referenced user exists |
-| ck_calculation_valid_type | Restricts supported calculation types |
-| ck_calculation_nonzero_divisor | Prevents division by zero |
-| ix_calculations_user_id | Indexes user ownership lookups |
+| id | Primary key |
+| username | Unique username |
+| email | Unique email address |
+| password_hash | Secure bcrypt password hash |
+| created_at | User creation timestamp |
 
-The application uses SQLAlchemy ORM for model definition and database persistence.
+### Calculations Table
 
-## 9. User and Calculation Relationships
+| Column | Description |
+|---|---|
+| id | Primary key |
+| user_id | Foreign key referencing users.id |
+| a | First operand |
+| b | Second operand |
+| type | Calculation operation |
+| result | Calculated result |
+| created_at | Calculation creation timestamp |
 
-The application implements a bidirectional one-to-many relationship between User and Calculation.
-
-- One user can have multiple calculations.
-- Each calculation belongs to one user.
-- The user_id column references users.id.
-- The foreign key prevents calculations from referencing nonexistent users.
+### Database Relationship
 
 ```mermaid
 erDiagram
@@ -345,291 +193,110 @@ erDiagram
     }
 ```
 
-SQLAlchemy relationships allow navigation in both directions using `user.calculations` and `calculation.user`.
+A user can own multiple calculations. Each calculation belongs to one user.
 
-## 10. SQLAlchemy Polymorphism
+The calculation model uses single-table inheritance to represent the four
+calculation subclasses: Add, Subtract, Multiply, and Divide.
 
-The project implements Single Table Inheritance using SQLAlchemy.
+The calculation factory creates the appropriate calculation subclass and
+computes the result. Editing an existing calculation preserves its ID,
+owner, and creation timestamp while recalculating the result.
 
-All calculation types are stored in a single calculations table. The type column identifies the specific calculation subclass.
+## REST API Endpoints
 
-```mermaid
-classDiagram
-    Calculation <|-- Add
-    Calculation <|-- Subtract
-    Calculation <|-- Multiply
-    Calculation <|-- Divide
+### Application Endpoints
 
-    class Calculation {
-        id
-        user_id
-        a
-        b
-        type
-        result
-        created_at
-    }
-```
-
-| Model | Polymorphic Identity |
-|---|---|
-| Add | add |
-| Subtract | subtract |
-| Multiply | multiply |
-| Divide | divide |
-
-The Calculation class is configured as a polymorphic abstract base model.
-
-When SQLAlchemy retrieves calculation records, it automatically creates objects of the appropriate subclass based on the stored calculation type.
-
-This approach reduces unnecessary database tables and makes the application easier to extend.
-
-## 11. Factory Design Pattern
-
-The CalculationFactory is responsible for creating the correct calculation object based on validated input.
-
-The factory:
-
-1. Receives a validated CalculationCreate object.
-2. Computes the result using the existing calculator operations.
-3. Selects the appropriate SQLAlchemy subclass.
-4. Creates the calculation object with its user ID, operands and result.
-5. Returns the calculation object to the service layer.
-
-Example:
-
-```python
-from app.factories import CalculationFactory
-from app.schemas import CalculationCreate
-
-data = CalculationCreate(
-    a=10,
-    b=5,
-    type="multiply"
-)
-
-calculation = CalculationFactory.create(
-    data=data,
-    user_id=1
-)
-
-print(type(calculation).__name__)
-print(calculation.result)
-```
-
-Expected output:
-
-```text
-Multiply
-50.0
-```
-
-The factory creates an in-memory calculation object. Database persistence is handled separately by the Calculation Service.
-
-This separation makes the factory easier to test and allows additional calculation types to be introduced with fewer changes to the existing application.
-
-## 12. Pydantic Schemas
-
-The application uses separate schemas for incoming data and outgoing responses.
-
-### CalculationCreate
-
-Used to validate calculation input.
-
-| Field | Data Type | Description |
+| Method | Endpoint | Description |
 |---|---|---|
-| a | float | First operand |
-| b | float | Second operand |
-| type | str | Calculation operation |
+| GET | `/` | Application information |
+| GET | `/health` | Application health check |
+| GET | `/ready` | Database readiness check |
+| GET | `/docs` | Swagger UI documentation |
+| GET | `/redoc` | ReDoc documentation |
+| GET | `/openapi.json` | OpenAPI specification |
 
-Example input:
+### User Endpoints
 
-```json
-{
-    "a": 10,
-    "b": 5,
-    "type": "divide"
-}
-```
+| Method | Endpoint | Description | Success Status |
+|---|---|---|---|
+| POST | `/users/register` | Register a new user | 201 |
+| POST | `/users/login` | Authenticate and generate JWT | 200 |
+| GET | `/users/me` | Retrieve authenticated user profile | 200 |
+| POST | `/users` | Legacy registration endpoint | 201 |
+| POST | `/auth/verify` | Legacy credential verification | 200 |
 
-Supported operation types:
+### Calculation BREAD Endpoints
 
-| Operation | Accepted Value |
+All calculation endpoints require a valid JWT bearer token.
+
+| Operation | Method | Endpoint | Success Status |
+|---|---|---|---|
+| Browse | GET | `/calculations` | 200 |
+| Read | GET | `/calculations/{calculation_id}` | 200 |
+| Edit | PUT | `/calculations/{calculation_id}` | 200 |
+| Add | POST | `/calculations` | 201 |
+| Delete | DELETE | `/calculations/{calculation_id}` | 204 |
+
+### HTTP Error Responses
+
+| Status Code | Description |
 |---|---|
-| Addition | add |
-| Subtraction | subtract or sub |
-| Multiplication | multiply |
-| Division | divide |
+| 401 | Invalid credentials or missing/invalid access token |
+| 404 | Calculation not found or not owned by the user |
+| 409 | Duplicate username or email |
+| 422 | Request validation or calculation error |
+| 500 | Database operation failed |
+| 503 | Database or authentication configuration unavailable |
 
-Operation names are normalized to lowercase, and surrounding whitespace is removed.
+## Local Installation and Configuration
 
-Validation prevents:
-
-- Unsupported calculation types.
-- Invalid operand types.
-- Boolean operands.
-- Missing required fields.
-- Unexpected input fields.
-- Infinite and NaN operands.
-- Division by zero.
-
-### CalculationRead
-
-Used to serialize calculation records.
-
-| Field | Data Type |
-|---|---|
-| id | int |
-| user_id | int |
-| a | float |
-| b | float |
-| type | str |
-| result | float |
-| created_at | datetime |
-
-Example serialized calculation:
-
-```json
-{
-    "id": 1,
-    "user_id": 1,
-    "a": 10.0,
-    "b": 5.0,
-    "type": "divide",
-    "result": 2.0,
-    "created_at": "2026-12-14T12:00:00Z"
-}
-```
-
-This is an example of serialized data, not a Calculation API endpoint response.
-
-Sensitive user information, including passwords and password hashes, is excluded.
-
-### Existing User Schemas
-
-The following schemas from Module 10 are retained:
-
-| Schema | Purpose |
-|---|---|
-| UserCreate | User registration and input validation |
-| UserRead | Safe user information serialization |
-| UserLogin | User credential verification |
-
-All schemas inherit the common BaseSchema configuration.
-
-## 13. Calculation Business Logic
-
-The Calculation Service is implemented in:
-
-```text
-app/services/calculation.py
-```
-
-The `create_calculation()` function:
-
-1. Verifies that the user exists.
-2. Delegates object creation to CalculationFactory.
-3. Adds the calculation to the database session.
-4. Flushes and refreshes the calculation object.
-5. Commits the transaction.
-6. Returns the persisted calculation.
-
-The service rolls back the transaction when a database or calculation validation error occurs.
-
-A custom UserNotFoundError is raised when the referenced user does not exist.
-
-This approach separates database transaction management from calculation logic and model creation.
-
-The service expects a validated CalculationCreate object and a trusted user ID. Request-level authorization will be implemented with Calculation API endpoints in Module 12.
-
-## 14. Calculator Operations
-
-The existing reusable calculator operations from Module 10 are retained and integrated with the CalculationFactory.
-
-| Operation | Example | Result |
-|---|---|---|
-| Addition | 10 + 5 | 15 |
-| Subtraction | 10 - 5 | 5 |
-| Multiplication | 10 × 5 | 50 |
-| Division | 10 ÷ 5 | 2 |
-
-The operations module includes:
-
-- Operation registry.
-- Numeric operand validation.
-- Unsupported operation handling.
-- Division-by-zero handling.
-- Non-finite result validation.
-- Custom calculation exceptions.
-
-Reusing the existing operations avoids duplicating calculation logic.
-
-## 15. Password Security
-
-The application retains bcrypt-based password hashing and verification from Module 10.
-
-- Passwords are hashed before database storage.
-- bcrypt generates a salt for password hashing.
-- The hashing cost factor is 12.
-- Passwords exceeding bcrypt's 72-byte limit are rejected.
-- Password hashes are excluded from API responses.
-- Incorrect passwords are rejected.
-- Invalid or malformed password hashes are handled safely.
-
-Token-based authentication, request-level authorization and rate limiting are outside the current assignment scope.
-
-## 16. Prerequisites
-
-Install the following tools before running the project locally:
+### Prerequisites
 
 - Python 3.14
 - Git
 - Docker
 - Docker Compose
+- PostgreSQL 17
 
-Python is required for running automated tests locally. Docker can run the application without installing Python dependencies directly on the host.
-
-## 17. Local Setup
-
-Clone the repository:
+### 1. Clone the Repository
 
 ```bash
-git clone https://github.com/rajaramnpatil/python-calculator-polymorphic.git
-cd python-calculator-polymorphic
+git clone https://github.com/rajaramnpatil/python-calculator-api.git
+
+cd python-calculator-api
 ```
 
-Create a Python virtual environment:
+### 2. Create a Python Virtual Environment
 
 ```bash
 python3.14 -m venv venv
+
 source venv/bin/activate
 ```
 
-Install dependencies:
+### 3. Install Dependencies
 
 ```bash
-python -m pip install --upgrade pip setuptools wheel
+python -m pip install --upgrade pip
+
 python -m pip install -r requirements.txt
-```
 
-Verify installed dependencies:
-
-```bash
 python -m pip check
 ```
 
-## 18. Environment Configuration
+### 4. Configure Environment Variables
 
-Create the local environment configuration:
+Create the local environment configuration file from the sample file if
+one does not already exist.
 
 ```bash
 cp .env.sample .env
 ```
 
-Update the .env file with the required configuration.
+Update `.env` with the appropriate configuration.
 
 ```dotenv
-APP_NAME="FastAPI Calculation Management API"
+APP_NAME="FastAPI User and Calculation REST API"
 APP_ENV=development
 DEBUG=false
 LOG_LEVEL=INFO
@@ -638,291 +305,267 @@ DB_HOST=localhost
 DB_PORT=5433
 DB_NAME=FastAPI_db
 DB_USER=postgres
-DB_PASSWORD=replace_with_your_password
+DB_PASSWORD=your_database_password
 
-WEB_PORT=8000
+JWT_EXPIRATION_MINUTES=30
+
+WEB_PORT=8001
 POSTGRES_HOST_PORT=5433
 ```
 
-Replace the example password with a suitable database password.
+Replace `your_database_password` with your actual PostgreSQL password.
+Set `DB_PORT` to the published PostgreSQL port on your host.
 
-When reusing an existing PostgreSQL database, use its existing credentials.
-
-The .env file is excluded from Git to protect sensitive configuration.
-
-Inside Docker Compose, the application connects to PostgreSQL using the service name db and internal port 5432.
-
-The host uses port 5433 to connect to PostgreSQL.
-
-## 19. Running with Docker Compose
-
-For a fresh local environment, build and start the application and PostgreSQL containers:
+Generate a secure random JWT signing key:
 
 ```bash
-docker compose up -d --build --wait
+if ! grep -q '^JWT_SECRET_KEY=' .env; then
+    printf '\nJWT_SECRET_KEY=' >> .env
+    python -c "import secrets; print(secrets.token_hex(32))" >> .env
+fi
 ```
 
-Verify container status:
+Ensure `.env` is excluded from Git:
 
 ```bash
-docker compose ps
+git check-ignore .env
 ```
 
-View application logs:
+Never commit database passwords, JWT signing keys, or Docker Hub access
+tokens to the repository.
+
+### 5. Start PostgreSQL
+
+For a fresh environment, start the PostgreSQL service using Docker Compose.
 
 ```bash
-docker compose logs web
+docker compose -p module12 up -d db
+
+docker compose -p module12 ps
 ```
 
-View PostgreSQL logs:
+Wait until the PostgreSQL container is healthy.
 
-```bash
-docker compose logs db
-```
+If the PostgreSQL container from a previous module is already running,
+reuse the existing container and database instead of creating another
+container with the same name.
 
-Access the application:
-
-- Application: http://localhost:8000
-- Swagger UI: http://localhost:8000/docs
-- ReDoc: http://localhost:8000/redoc
-- Health: http://localhost:8000/health
-- Readiness: http://localhost:8000/ready
-
-Stop the containers created by this Compose project:
-
-```bash
-docker compose down
-```
-
-PostgreSQL data is preserved in a named Docker volume.
-
-### Reusing an Existing PostgreSQL Database
-
-During Module 11 development, the existing Module 10 PostgreSQL container and persistent volume were reused.
-
-If the Module 10 PostgreSQL container is already running, do not start another Compose stack with conflicting container names or ports.
-
-Verify the existing database container:
-
-```bash
-docker ps
-```
-
-Initialize any missing database tables:
+### 6. Initialize the Database
 
 ```bash
 python -c "from app.database_init import initialize_database; initialize_database()"
 ```
 
-SQLAlchemy creates missing tables without dropping existing tables. This initialization process is not a replacement for database migrations when modifying an existing table structure.
+SQLAlchemy creates the required tables if they do not already exist.
 
-Do not remove the existing PostgreSQL volume when reusing the database.
-
-## 20. Running FastAPI Locally
-
-Start PostgreSQL if an existing database container is not already running:
+### 7. Start the FastAPI Application
 
 ```bash
-docker compose up -d --wait db
+python -m uvicorn main:app --reload --host 127.0.0.1 --port 8001
 ```
 
-Ensure port 8000 is available before starting FastAPI.
+The application is available at:
 
-Activate the Python virtual environment:
+- Application: http://localhost:8001
+- Swagger UI: http://localhost:8001/docs
+- ReDoc: http://localhost:8001/redoc
+- OpenAPI: http://localhost:8001/openapi.json
+- Health: http://localhost:8001/health
+- Readiness: http://localhost:8001/ready
 
-```bash
-source venv/bin/activate
+## Manual API Testing Using Swagger UI
+
+Open the following URL:
+
+http://localhost:8001/docs
+
+### 1. Register a User
+
+Select `POST /users/register` and click **Try it out**.
+
+```json
+{
+  "username": "demo_user",
+  "email": "demo_user@example.com",
+  "password": "DemoPassword123!"
+}
 ```
 
-Start the application:
+Expected response: `201 Created`.
 
-```bash
-python -m uvicorn main:app --reload
+Use a unique username and email and a disposable password for local
+demonstration purposes.
+
+The response contains public user information and does not expose the
+password or password hash.
+
+### 2. Login
+
+Select `POST /users/login`.
+
+```json
+{
+  "username": "demo_user",
+  "password": "DemoPassword123!"
+}
 ```
 
-Open http://localhost:8000/docs to access the interactive API documentation.
+Expected response: `200 OK`.
 
-## 21. Existing API Endpoints
+The response contains an access token, token type, and public user
+information.
 
-The following API endpoints from Module 10 are retained.
+### 3. Authorize Swagger UI
 
-| Method | Endpoint | Description |
-|---|---|---|
-| GET | / | Application information |
-| GET | /health | Application health check |
-| GET | /ready | Database readiness check |
-| POST | /users | Register a new user |
-| POST | /auth/verify | Verify user credentials |
-| GET | /docs | Swagger API documentation |
-| GET | /redoc | ReDoc API documentation |
-| GET | /openapi.json | OpenAPI specification |
+1. Copy the access token returned by the login endpoint.
+2. Click the **Authorize** button in Swagger UI.
+3. Paste the access token without the Bearer prefix.
+4. Click **Authorize** and close the authorization dialog.
+5. Execute `GET /users/me` to verify the authenticated user.
 
-### Register a User
+Expected response: `200 OK`.
 
-```bash
-curl -i -X POST http://localhost:8000/users \
-    -H "Content-Type: application/json" \
-    -d '{
-        "username": "test_user",
-        "email": "test@example.com",
-        "password": "TestPassword@123"
-    }'
+### 4. Add a Calculation
+
+Select `POST /calculations`.
+
+```json
+{
+  "a": 10,
+  "b": 5,
+  "type": "add"
+}
 ```
 
-Expected HTTP status: 201 Created.
+Expected response: `201 Created`.
 
-Use unique usernames and email addresses when repeating this example.
+Expected calculation result: `15`.
 
-### Verify User Credentials
+Save the returned calculation ID for the following operations.
 
-```bash
-curl -i -X POST http://localhost:8000/auth/verify \
-    -H "Content-Type: application/json" \
-    -d '{
-        "username": "test_user",
-        "password": "TestPassword@123"
-    }'
-```
+### 5. Browse Calculations
 
-Expected HTTP status: 200 OK.
-
-### API Error Handling
-
-| Scenario | HTTP Status |
-|---|---|
-| Successful registration | 201 Created |
-| Successful credential verification | 200 OK |
-| Invalid credentials | 401 Unauthorized |
-| Duplicate username | 409 Conflict |
-| Duplicate email | 409 Conflict |
-| Invalid email | 422 Unprocessable Entity |
-| Invalid password length | 422 Unprocessable Entity |
-| Unexpected database error | 500 Internal Server Error |
-| Database unavailable | 503 Service Unavailable |
-
-Calculation BREAD endpoints are intentionally excluded from Module 11 and will be implemented in Module 12.
-
-## 22. PostgreSQL Database Verification
-
-Connect to PostgreSQL:
-
-```bash
-docker exec -it postgres_db \
-    psql -U postgres -d FastAPI_db
-```
-
-List database tables:
-
-```sql
-\dt
-```
-
-Expected tables:
+Execute:
 
 ```text
-users
-calculations
+GET /calculations
 ```
 
-Inspect the Calculation table:
+Expected response: `200 OK`.
 
-```sql
-\d calculations
+The response contains only the calculations owned by the authenticated user.
+
+### 6. Read a Calculation
+
+Execute:
+
+```text
+GET /calculations/{calculation_id}
 ```
 
-View existing users without exposing password hashes:
+Provide the calculation ID returned by the Add operation.
 
-```sql
-SELECT id, username, email, created_at
-FROM users;
+Expected response: `200 OK`.
+
+### 7. Edit a Calculation
+
+Execute:
+
+```text
+PUT /calculations/{calculation_id}
 ```
 
-View stored calculations:
-
-```sql
-SELECT id, user_id, a, b, type, result, created_at
-FROM calculations;
+```json
+{
+  "a": 20,
+  "b": 4,
+  "type": "divide"
+}
 ```
 
-Verify record counts:
+Expected response: `200 OK`.
 
-```sql
-SELECT COUNT(*) FROM users;
-SELECT COUNT(*) FROM calculations;
+Expected updated result: `5`.
+
+The calculation ID, owner, and creation timestamp remain unchanged.
+
+### 8. Delete a Calculation
+
+Execute:
+
+```text
+DELETE /calculations/{calculation_id}
 ```
 
-Exit PostgreSQL:
+Expected response: `204 No Content`.
 
-```sql
-\q
+Attempting to retrieve the deleted calculation should return
+`404 Not Found`.
+
+### 9. Test Invalid Calculation Input
+
+Submit the following request:
+
+```json
+{
+  "a": 20,
+  "b": 0,
+  "type": "divide"
+}
 ```
 
-### Database Isolation Results
+Expected response: `422 Unprocessable Content`.
 
-The existing database record counts were verified before testing, after regression testing and after published image deployment.
+### 10. Test Unauthorized Access
 
-| Table | Before Testing | After Testing | After Deployment |
-|---|---|---|---|
-| users | 1 | 1 | 1 |
-| calculations | 0 | 0 | 0 |
+Remove the bearer token using the Swagger authorization dialog and
+attempt to access a calculation endpoint.
 
-The record counts remained unchanged, and no unwanted test records remained in the calculations table.
+Expected response: `401 Unauthorized`.
 
-## 23. Automated Testing
+Accessing another user's calculation also returns `404 Not Found`,
+preventing disclosure of another user's records.
 
-The project includes unit tests, integration tests and real PostgreSQL integration tests.
+## Automated Testing
 
-### Test Preparation
+The project includes comprehensive unit and integration tests covering:
 
-Activate the virtual environment:
+- User registration.
+- Duplicate username and email validation.
+- Password hashing and verification.
+- JWT token generation and validation.
+- Invalid and expired access tokens.
+- User ownership authorization.
+- All four arithmetic operations.
+- Polymorphic calculation models.
+- Calculation factory pattern.
+- All five BREAD endpoints.
+- Invalid operands and calculation types.
+- Division by zero.
+- Numeric overflow.
+- Database persistence.
+- Database transaction management and rollback.
+- OpenAPI documentation.
+- Application health and readiness.
 
-```bash
-source venv/bin/activate
-```
+### Run All Tests
 
-Ensure PostgreSQL is running. For a fresh environment:
-
-```bash
-docker compose up -d --wait db
-```
-
-Initialize the database:
-
-```bash
-python -c "from app.database_init import initialize_database; initialize_database()"
-```
-
-### Run All Automated Tests
+Ensure PostgreSQL is running and the database schema has been initialized.
 
 ```bash
 python -m pytest
 ```
 
-The centralized pytest configuration automatically enables:
-
-- Statement coverage.
-- Branch coverage.
-- Missing statement reporting.
-- HTML coverage reporting.
-- XML coverage reporting.
-- Mandatory 100% coverage threshold.
-
 ### Run Unit Tests
 
 ```bash
-python -m pytest tests/unit/ -v --no-cov
+python -m pytest tests/unit/ --no-cov
 ```
 
 ### Run Integration Tests
 
 ```bash
-python -m pytest tests/integration/ -v --no-cov
-```
-
-### Run Tests Without Real PostgreSQL Integration Tests
-
-```bash
-python -m pytest -m "not postgres" --no-cov
+python -m pytest tests/integration/ --no-cov
 ```
 
 ### Run Real PostgreSQL Integration Tests
@@ -931,242 +574,113 @@ python -m pytest -m "not postgres" --no-cov
 python -m pytest -m postgres --no-cov
 ```
 
-Expected result:
-
-```text
-49 passed, 475 deselected
-```
-
-### Run Calculation PostgreSQL Integration Tests
+### Run JWT Authentication Tests
 
 ```bash
 python -m pytest \
-    tests/integration/test_calculation_postgres.py \
-    -v --no-cov
+    tests/unit/test_jwt.py \
+    tests/integration/test_user_login.py \
+    tests/integration/test_login_postgres.py \
+    --no-cov
 ```
 
-Expected result:
-
-```text
-27 passed
-```
-
-### Run Calculation Factory Tests
+### Run Calculation BREAD Tests
 
 ```bash
 python -m pytest \
-    tests/unit/test_calculation_factory.py \
-    -v --no-cov
+    tests/unit/test_calculation_bread_service.py \
+    tests/integration/test_calculation_bread_api.py \
+    tests/integration/test_calculation_bread_postgres.py \
+    --no-cov
 ```
 
-### Run Calculation Schema Tests
+The `--no-cov` option allows individual test groups to run without
+enforcing the application-wide coverage threshold.
 
-```bash
-python -m pytest \
-    tests/unit/test_calculation_schemas.py \
-    -v --no-cov
-```
+### Test Environment Isolation
 
-### Run Calculation Service Tests
+The PostgreSQL integration tests use isolated database transactions
+and savepoints. Test data is rolled back after each test to protect
+existing database records.
 
-```bash
-python -m pytest \
-    tests/unit/test_calculation_service.py \
-    -v --no-cov
-```
+Database test fixtures also verify that:
 
-The `--no-cov` option is used for selected test runs because individual test groups are not expected to cover the entire application.
+- The environment is development or testing.
+- The PostgreSQL server is local.
+- The database name matches the expected test configuration.
 
-The complete test suite must be executed to verify the mandatory 100% coverage threshold.
+### Final Test Results
 
-## 24. PostgreSQL Integration Testing
-
-The PostgreSQL integration tests verify actual database behavior instead of relying only on mocked database operations.
-
-The tests cover:
-
-- Calculation table existence.
-- Persistence of all four calculation types.
-- Correct calculation results.
-- Polymorphic object retrieval.
-- Bidirectional User and Calculation relationships.
-- Multiple calculations belonging to one user.
-- Calculation ownership across multiple users.
-- Unknown user handling.
-- Foreign key enforcement.
-- Invalid calculation type constraints.
-- Division-by-zero constraints.
-- Required field constraints.
-- Transaction rollback.
-- Database session recovery.
-- Calculation overflow recovery.
-- Preservation of previously committed calculations within the test transaction.
-- Pydantic serialization of stored calculations.
-
-Reusable PostgreSQL fixtures are defined in tests/conftest.py.
-
-The fixtures use database transactions and savepoints to isolate test data. The outer transaction is rolled back after each test.
-
-Limited direct SQL statements are used in integration tests to verify database-level constraints independently of application validation.
-
-These tests must only be executed against a local development or testing database, never a production database.
-
-## 25. Test Results and Code Coverage
-
-The complete automated test suite passed successfully in the local development environment, and all GitHub Actions jobs completed successfully.
+The complete automated test suite was executed successfully.
 
 | Metric | Result |
-|---|---|
-| Total automated tests | 524 |
-| Passed tests | 524 |
+|---|---:|
+| Total tests passed | 635 |
 | Failed tests | 0 |
-| New Module 11 tests | 208 |
-| PostgreSQL integration tests | 49 |
-| New Calculation PostgreSQL tests | 27 |
-| Executable statements | 402 |
-| Missed statements | 0 |
-| Branch paths | 58 |
-| Partially covered branches | 0 |
-| Statement coverage | 100% |
-| Branch coverage | 100% |
-| Required coverage threshold | 100% |
-| Local regression execution time | 16.96 seconds |
+| Statements covered | 583 / 583 |
+| Branches covered | 72 / 72 |
+| Statement and branch coverage | 100% |
 
-Coverage reports are generated in:
+The project enforces 100% code coverage through `pytest.ini`.
+
+Coverage reports are automatically generated in:
 
 ```text
 htmlcov/index.html
 coverage.xml
 ```
 
-## 26. Docker Containerization
+The HTML coverage report can be opened in a browser for detailed
+statement and branch coverage information.
 
-The application reuses the Dockerfile and Docker Compose configuration developed in Module 10.
+## Docker Containerization
 
-The Dockerfile includes:
+The application is packaged using Docker and supports both AMD64 and
+ARM64 architectures.
 
-- Python 3.14 slim Bookworm base image.
-- Operating system package updates.
-- Python dependency installation.
-- Dependency consistency verification.
-- Removal of pip from the runtime environment.
-- Non-root application execution.
-- Application health checks.
-- Environment-based configuration.
+### Build and Run Using Docker Compose
 
-Docker Compose manages the FastAPI and PostgreSQL services using a shared Docker network.
-
-PostgreSQL uses a persistent named volume to preserve database records across container restarts.
-
-During Module 11 development, the existing PostgreSQL container, network and persistent volume from Module 10 were reused successfully.
-
-## 27. Container Security Scanning
-
-Trivy is used to identify vulnerabilities in Docker images.
-
-The security scanning policy includes:
-
-- HIGH severity vulnerabilities.
-- CRITICAL severity vulnerabilities.
-- Failure of the security job when matching vulnerabilities with available fixes are detected.
-
-The Module 11 GitHub Actions security job completed successfully.
-
-Security improvements implemented during Module 10 were retained, including operating system package updates, dependency consistency verification, removal of pip from the runtime environment and non-root application execution.
-
-The current scanning policy excludes vulnerabilities without available fixes. A successful scan does not mean that an image is completely free from all vulnerabilities.
-
-The CI security job scans a locally built image before the deployment job publishes the multi-architecture images.
-
-## 28. GitHub Actions CI/CD Pipeline
-
-The automated CI/CD workflow is defined in:
-
-```text
-.github/workflows/test.yml
-```
-
-The Module 11 pipeline extends the workflow developed in Module 10.
-
-```mermaid
-flowchart TD
-    A[GitHub Push] --> B[Test Job]
-    B --> C{All Tests Pass?}
-    C -->|Yes| D[Security Job]
-    C -->|No| E[Pipeline Fails]
-    D --> F{Security Policy Passes?}
-    F -->|Yes| G[Deploy Job - Main Branch]
-    F -->|No| E
-    G --> H[Docker Hub]
-```
-
-### Job 1 — Test
-
-- Configure Python.
-- Start a PostgreSQL service container.
-- Install application dependencies.
-- Verify dependency consistency.
-- Initialize the PostgreSQL database.
-- Execute user and calculation tests.
-- Enforce 100% code coverage.
-- Upload test and coverage reports.
-
-### Job 2 — Security
-
-- Build the Docker image.
-- Execute Trivy vulnerability scanning.
-- Fail the pipeline when vulnerabilities matching the configured security policy are detected.
-
-### Job 3 — Deploy
-
-- Execute after the preceding jobs succeed and the main branch condition is satisfied.
-- Configure QEMU and Docker Buildx.
-- Authenticate with Docker Hub.
-- Build AMD64 and ARM64 images.
-- Publish the images to Docker Hub.
-- Tag images using latest and Git commit SHA.
-- Maintain registry build caching.
-
-Docker Hub authentication uses GitHub repository secrets:
-
-```text
-DOCKERHUB_USERNAME
-DOCKERHUB_TOKEN
-```
-
-No Docker Hub credentials are stored in the source code.
-
-### Successful CI/CD Results
-
-| Job | Result | Duration |
-|---|---|---|
-| Test | Successful | 1 minute |
-| Security | Successful | 50 seconds |
-| Deploy | Successful | 36 seconds |
-
-All three GitHub Actions jobs completed successfully for implementation merge commit `dd4514d`.
-
-Workflow execution:
-
-https://github.com/rajaramnpatil/python-calculator-polymorphic/actions/runs/49456691867
-
-## 29. Docker Hub Deployment
-
-Docker Hub repository:
-
-https://hub.docker.com/r/rajaramnpatil/python-orm-calculation
-
-Download the published application image:
+For a fresh Docker Compose environment:
 
 ```bash
-docker pull rajaramnpatil/python-orm-calculation:latest
+docker compose -p module12 up -d --build
 ```
 
-Inspect supported image architectures:
+Verify the containers:
+
+```bash
+docker compose -p module12 ps
+```
+
+View application logs:
+
+```bash
+docker compose -p module12 logs web
+```
+
+Docker Compose manages the FastAPI application, PostgreSQL database,
+persistent database volume, networking, and database health checks.
+
+When reusing the database from a previous module, avoid creating another
+container with the same name. Preserve the existing database volume.
+
+## Docker Hub Deployment
+
+The application image is published to:
+
+https://hub.docker.com/r/rajaramnpatil/python-orm-calculation-api
+
+### Pull the Published Docker Image
+
+```bash
+docker pull rajaramnpatil/python-orm-calculation-api:latest
+```
+
+### Verify Multi-Architecture Support
 
 ```bash
 docker buildx imagetools inspect \
-    rajaramnpatil/python-orm-calculation:latest
+    rajaramnpatil/python-orm-calculation-api:latest
 ```
 
 The published image supports:
@@ -1174,149 +688,183 @@ The published image supports:
 - linux/amd64
 - linux/arm64
 
-The latest tag identifies the most recently published image. The Git commit SHA tag provides source code version traceability.
+### Run the Published Docker Image
 
-### Verified Implementation Image
+Start or reuse a healthy PostgreSQL container.
 
-| Property | Value |
-|---|---|
-| Repository | rajaramnpatil/python-orm-calculation |
-| Tag | latest |
-| Image ID | 1a1723e5b7d0 |
-| Local disk usage | 681 MB |
-| Content size | 150 MB |
-| Supported architectures | AMD64 and ARM64 |
-
-Verified image index digest:
-
-```text
-sha256:1a1723e5b7d0337a2bf451c2a40e78ebcb445f56a488fb730b98f25a91355199
-```
-
-These values represent the image verified after the final implementation merge. The latest tag and digest may change after subsequent deployments.
-
-## 30. Running the Published Docker Hub Image
-
-The published application requires a running PostgreSQL database.
-
-For a fresh environment, start the PostgreSQL service:
+Check the available Docker networks:
 
 ```bash
-docker compose up -d --wait db
+docker network ls
 ```
 
-If an existing PostgreSQL container is already running, reuse it instead of creating another database container.
-
-Ensure port 8000 is available before starting the published application.
-
-Download the published image:
-
-```bash
-docker pull rajaramnpatil/python-orm-calculation:latest
-```
-
-Identify the PostgreSQL container network:
-
-```bash
-docker inspect postgres_db \
-    --format '{{range $name, $config := .NetworkSettings.Networks}}{{println $name}}{{end}}'
-```
-
-During development, the existing Module 10 Docker network was:
-
-```text
-python-orm_app_network
-```
-
-Run the published image:
+The Module 12 deployment verification reused the PostgreSQL container
+and Docker network from the previous modules.
 
 ```bash
 docker run -d \
-    --name fastapi_calculation_published \
+    --name fastapi_calculation_api_published \
     --network python-orm_app_network \
     --env-file .env \
-    -e APP_NAME="FastAPI Calculation Management API" \
+    -e APP_NAME="FastAPI User and Calculation REST API" \
     -e DB_HOST=postgres_db \
     -e DB_PORT=5432 \
-    -p 127.0.0.1:8000:8000 \
-    rajaramnpatil/python-orm-calculation:latest
+    -p 127.0.0.1:8001:8000 \
+    rajaramnpatil/python-orm-calculation-api:latest
 ```
 
-Replace `python-orm_app_network` with the actual PostgreSQL Docker network name when using a different environment.
+For a fresh Compose deployment, replace `python-orm_app_network` with
+the appropriate database network, normally `module12_app_network`
+when using the project name `module12`.
 
-Verify container status:
+### Verify the Running Container
 
 ```bash
 docker ps
+
+docker logs fastapi_calculation_api_published
 ```
 
-Verify application startup:
+Verify application health:
 
 ```bash
-docker logs fastapi_calculation_published
+curl -i http://localhost:8001/health
 ```
 
-Verify container health:
+Verify database connectivity:
 
 ```bash
-docker inspect fastapi_calculation_published \
-    --format '{{.State.Health.Status}}'
+curl -i http://localhost:8001/ready
 ```
 
-Expected result:
+Both endpoints should return HTTP 200.
+
+The published Docker image was successfully pulled, started, connected
+to PostgreSQL, and manually tested through Swagger UI.
+
+## Continuous Integration and Continuous Deployment
+
+The GitHub Actions workflow is defined in:
 
 ```text
-healthy
+.github/workflows/test.yml
 ```
 
-Verify application health and database readiness:
+The workflow runs automatically on:
 
-```bash
-curl -fsS http://localhost:8000/health
-curl -fsS http://localhost:8000/ready
+- Pushes to the main branch.
+- Pull requests targeting the main branch.
+- Manual workflow dispatch.
+
+### CI/CD Pipeline
+
+```mermaid
+flowchart TD
+    A[Push or Pull Request] --> B[Automated Testing]
+    B --> C[PostgreSQL Integration Tests]
+    C --> D[100 Percent Coverage Gate]
+    D --> E[Docker Image Build]
+    E --> F[Trivy Security Scan]
+    F --> G[Deploy from Main Branch]
+    G --> H[Docker Hub]
 ```
 
-Expected responses:
+### Test Job
 
-```json
-{"status":"healthy"}
-```
+- Starts a PostgreSQL 17 service container.
+- Configures the Python environment.
+- Installs application dependencies.
+- Initializes the PostgreSQL schema.
+- Executes the complete test suite.
+- Enforces 100% code coverage.
+- Uploads JUnit test results and coverage reports.
 
-```json
-{"status":"ready"}
-```
+### Security Job
 
-Verify OpenAPI availability:
+- Runs after successful completion of the test job.
+- Authenticates with Docker Hub for image pulls.
+- Builds the application Docker image.
+- Scans the Docker image using Trivy.
+- Fails the workflow when fixable HIGH or CRITICAL vulnerabilities
+  are detected under the configured scanning policy.
 
-```bash
-curl -I http://localhost:8000/openapi.json
-```
+### Deploy Job
 
-Expected HTTP status: 200 OK.
+- Runs only after successful testing and security scanning.
+- Deploys from the main branch.
+- Authenticates with Docker Hub using GitHub Actions secrets.
+- Builds AMD64 and ARM64 images.
+- Publishes the `latest` and Git commit SHA image tags.
+- Uses registry-based build caching.
 
-To remove only the published application container after testing:
+### GitHub Actions Secrets
 
-```bash
-docker stop fastapi_calculation_published
-docker rm fastapi_calculation_published
-```
+The following secrets are configured in GitHub:
 
-The existing PostgreSQL container and persistent volume can remain available for future development.
+| Secret | Purpose |
+|---|---|
+| DOCKERHUB_USERNAME | Docker Hub authentication username |
+| DOCKERHUB_TOKEN | Docker Hub access token |
 
-## 31. Conclusion
+Credentials are stored securely as GitHub Actions secrets rather than
+being hardcoded in source files.
 
-This assignment extends the secure user management application developed in Module 10 by introducing calculation management using SQLAlchemy, Pydantic and PostgreSQL.
+### CI/CD Verification
 
-The implementation demonstrates polymorphic relationships, the Factory Design Pattern, reusable calculation operations, transaction management and comprehensive automated testing.
+All three GitHub Actions jobs completed successfully:
 
-The final implementation successfully achieved 524 passing tests with 100% statement and branch coverage. All GitHub Actions jobs completed successfully, and the published Docker Hub image was downloaded and executed against the existing PostgreSQL database.
+| Job | Status |
+|---|---|
+| Automated Testing | Passed |
+| Security Scanning | Passed |
+| Docker Hub Deployment | Passed |
 
-## 32. Acknowledgments
+Successful workflow:
 
-I would like to thank Professor Keith Williams for his guidance and for providing the opportunity to gain practical experience with Python application development, SQLAlchemy, polymorphic relationships, design patterns, database management, automated testing, containerization and CI/CD.
+https://github.com/rajaramnpatil/python-calculator-api/actions/runs/49964229417
 
-This assignment was completed as part of the Barclays MS in Computer Science Fall 2026 cohort at NJIT.
+## Security Implementation
 
-## 33. Author
+The application implements the following security practices:
+
+### Password Security
+
+- Passwords are hashed using bcrypt.
+- Passwords are never stored in plaintext.
+- Password hashes are excluded from API responses.
+
+### Authentication
+
+- JWT bearer token authentication.
+- HS256 token signing.
+- Configurable token expiration, defaulting to 30 minutes.
+- Verification of token signature and required claims.
+- Secure signing key configuration through environment variables.
+
+### Authorization
+
+- Calculation ownership is determined from the authenticated user.
+- Users can access only their own calculations.
+- Users cannot submit another user's ID to create a calculation.
+- Unauthorized access to another user's calculation returns HTTP 404.
+
+### Application and Database Security
+
+- Pydantic input validation.
+- SQLAlchemy ORM-based database operations.
+- Database foreign key and check constraints.
+- Transaction rollback on database failures.
+- Sanitized application error responses.
+- Docker image vulnerability scanning.
+- Environment-based secret management.
+
+For a production deployment, HTTPS, protected secret storage, rate
+limiting, and token revocation or refresh mechanisms should also be
+considered. JWT tokens are signed rather than encrypted and should
+be protected like credentials.
+
+
+
+## Author
 
 Rajaram Patil

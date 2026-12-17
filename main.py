@@ -62,10 +62,11 @@ async def lifespan(application: FastAPI):
 
 
 app = FastAPI(
-    title="Secure User Management API",
+    title="FastAPI User and Calculation REST API",
     description=(
-        "FastAPI application with SQLAlchemy, "
-        "Pydantic, bcrypt and PostgreSQL"
+        "Secure REST API for user registration, login "
+        "and calculation BREAD operations using FastAPI, "
+        "SQLAlchemy, Pydantic, JWT and PostgreSQL."
     ),
     version="1.0.0",
     lifespan=lifespan
