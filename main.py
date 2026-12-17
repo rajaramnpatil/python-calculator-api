@@ -24,7 +24,7 @@ from app.auth import get_db
 from app.config import get_settings
 from app.database import get_engine
 from app.database_init import initialize_database
-from app.routes import user_router
+from app.routes import calculation_router, user_router
 
 
 logger = logging.getLogger(__name__)
@@ -134,6 +134,6 @@ def readiness_check(db: DatabaseSession):
 
     return {"status": "ready"}
 
-
 # Register application routers
 app.include_router(user_router)
+app.include_router(calculation_router)
